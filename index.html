@@ -492,18 +492,20 @@ html.lock .quick{display:none}
   // photo: name of a photo in assets/photos/ (uses name-sm.jpg on phones, name.jpg on big screens)
   // video: optional silent loop, e.g. 'assets/videos/hero-loop.mp4' (H.264, faststart, ~1–1.5 MB). Leave '' for photo only.
   const HERO = {
-    photo: 'storefront',
+    photo: 'pastechi-plate',                        // stock (Pexels) for now — swap for your own shot later
     video: '',
-    sample: false,                                  // true shows a small "Sample photo" tag
-    alt: 'The Pastechi House storefront on Caya G.F. Betico Croes'
+    sample: true,                                   // true shows a small "Sample photo" tag
+    position: '50% 62%',                            // which part of the photo stays visible when it's cropped
+    alt: 'Golden fried pastries on a plate with two dipping sauces'
   };
 
   // ===================== SWAP: photos =====================
-  // Each needs assets/photos/name-sm.jpg (800px) and assets/photos/name.jpg (1920px). Lowercase, hyphens.
+  // Each needs assets/photos/name-sm.jpg (800px wide) and assets/photos/name.jpg (1920px on the long side). Lowercase, hyphens.
+  // Hero credit: https://www.pexels.com/photo/28902899/ (Pexels license, free to use)
   // sample: true  → shows a small "Sample photo" tag (use for stock photos until you shoot the real ones)
   // credit:       → where a stock photo came from (Unsplash/Pexels link), so you can swap it later
   const PHOTOS = [
-    { name: 'pastechi-tray',   sample: true, credit: '', caption: { en: 'Fresh from the fryer', pap: 'Fresco y caliente' }, alt: 'A tray of golden fried pastries' },
+    { name: 'pastechi-box',    sample: true, credit: 'https://www.pexels.com/photo/10970323/', caption: { en: 'Fresh from the fryer', pap: 'Fresco y caliente' }, alt: 'Fried pastries in a paper takeaway tray' },
     { name: 'batido',          sample: true, credit: '', caption: { en: 'Batidos',              pap: 'Batido' },                  alt: 'A cold fruit shake in a cup' },
     { name: 'counter',         sample: true, credit: '', caption: { en: 'At the counter',       pap: 'Na e mostrador' },          alt: 'A small snack counter' },
     { name: 'crab-cakes',      sample: true, credit: '', caption: { en: 'Crab cakes to go',     pap: 'Crab cake pa hiba' },       alt: 'Small golden crab cakes' },
@@ -624,7 +626,7 @@ html.lock .quick{display:none}
     m.dataset.src = video || sm;
     const img = document.createElement('img');
     img.alt = alt || ''; img.decoding = 'async'; if (!eager) img.loading = 'lazy';
-    img.srcset = `${sm} 800w, ${lg} 1920w`; img.sizes = '(min-width: 820px) 50vw, 100vw'; img.src = sm;
+    img.srcset = `${sm} 800w, ${lg} 1600w`; img.sizes = '(min-width: 820px) 50vw, 100vw'; img.src = sm;
     m.appendChild(img);
     if (video) {
       const v = document.createElement('video');
@@ -643,6 +645,7 @@ html.lock .quick{display:none}
 
   // --- Hero ---
   fillMedia($('#heroMedia'), { name: HERO.photo, video: HERO.video, alt: HERO.alt, sample: HERO.sample, eager: true });
+  if (HERO.position) $$('#heroMedia img, #heroMedia video').forEach(el => el.style.objectPosition = HERO.position);
 
   // --- Gallery ---
   const gal = $('#gallery');

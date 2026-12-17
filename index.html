@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pastechi House · Oranjestad, Aruba</title>
+<!-- DEMO: keep this until the site is approved and goes live on their own domain -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="The Pastechi House on Caya G.F. Betico Croes 42, Oranjestad. Fresh pastechis, batidos and crab cakes to go. Cash only, closed Sundays.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22a13 13 0 0 1 26 0z' fill='%23D99A2B' stroke='%23A8561C' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Warm, light "fresh out of the fryer" look.
+   Four pages in one file: Home (#home), Menu (#menu), Reviews (#reviews), Visit (#visit). */
+:root {
+  --dough: #FBF6EC;        /* main page background */
+  --flour: #F4EBDB;        /* alternate section background */
+  --crust-light: #F3DDB0;  /* soft golden bands */
+  --card: #FFFDF8;
+  --ink: #2B1D14;          /* dark roast brown: text */
+  --soft: #6B5646;         /* secondary text */
+  --line: rgba(43, 29, 20, .12);
+  --crust: #D99A2B;        /* golden crust: buttons, stars (always with dark text) */
+  --fried: #A8561C;        /* fried edge: links, hover, small accents */
+  --sea: #1F8A8A;          /* Aruba sea: small accent on Visit + info icons */
+  --shadow: 0 1px 2px rgba(43, 29, 20, .06), 0 10px 26px rgba(43, 29, 20, .08);
+  --font-head: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--dough);color:var(--ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video,svg,iframe{display:block}
+:focus-visible{outline:2px solid var(--fried);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- Shared pieces ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:56px 0}
+.sec.alt{background:var(--flour)}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--fried)}
+.h1{margin-top:10px;font:400 clamp(2.1rem,7.4vw,3.5rem)/1.08 var(--font-head);letter-spacing:-.01em;text-wrap:balance}
+.h2{margin-top:8px;font:400 clamp(1.7rem,5.4vw,2.4rem)/1.12 var(--font-head);text-wrap:balance}
+.h3{font:400 21px/1.25 var(--font-head)}
+.lead{max-width:38rem;margin-top:12px;color:var(--soft)}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+.ic{width:1.15em;height:1.15em;flex:none}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--fried)}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:50px;font-weight:600;font-size:16px;line-height:1;transition:background-color .15s,border-color .15s}
+.btn-p{background:var(--crust);color:var(--ink)}
+.btn-p:hover{background:#C98A1F}
+.btn-o{border:1.5px solid var(--line);background:var(--card)}
+.btn-o:hover{border-color:var(--fried)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.stars{position:relative;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;color:#E6D6BC}
+.stars i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal;color:var(--crust)}
+@media(min-width:768px){.sec{padding:84px 0}}
+
+/* ---------- Media tiles + placeholders ---------- */
+.media{position:relative;overflow:hidden;background:var(--crust-light)}
+.media>img,.media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.is-missing>img,.media.is-missing>video{display:none}
+.ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--fried);font-size:14px;font-weight:600;
+  background:radial-gradient(circle at 1px 1px,rgba(168,86,28,.14) 1.5px,transparent 0) 0 0/18px 18px,var(--crust-light)}
+.ph svg{width:46px;height:46px}
+.media.is-missing .ph{display:flex}
+.ph code{font:500 12px ui-monospace,Consolas,monospace;color:var(--ink);opacity:.75;overflow-wrap:anywhere}
+.tag{position:absolute;left:10px;top:10px;z-index:2;padding:4px 9px;border-radius:6px;background:rgba(43,29,20,.72);color:#fff;font-size:12px;font-weight:600}
+.media.is-missing .tag{display:none}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:32px 12px 10px;background:linear-gradient(to top,rgba(43,29,20,.68),transparent);color:#fff;font-size:14px;font-weight:600;text-align:left}
+.media.is-missing .cap{display:none}
+</style>
+</head>
+<body>
+<!--
+  ============================================================
+  HOW THIS SITE IS ORGANISED
+  - Four pages in this one file: Home (#home), Menu (#menu), Reviews (#reviews), Visit (#visit).
+  - ALL content you'll want to change lives at the top of the <script> at the bottom:
+      CONFIG   ← phone, address, hours, links, ratings, languages
+      HERO     ← hero photo / video
+      PHOTOS   ← photo slots (assets/photos/name-sm.jpg 800px + name.jpg 1920px)
+      MENU     ← sample menu (placeholders until confirmed)
+      T        ← all page text in English (en) and Papiamento (pap)
+  - Any text marked [price] or "to be confirmed" is a placeholder. Never fill it in without the owner's OK.
+  ============================================================
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pastechi" viewBox="0 0 48 48"><path d="M5 33a19 19 0 0 1 38 0z" fill="#D99A2B" stroke="#A8561C" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 33a14 14 0 0 1 28 0" fill="none" stroke="#A8561C" stroke-width="2" stroke-dasharray="2.2 3" stroke-linecap="round"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,246,236,.97);border-bottom:1px solid var(--line)}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo lang" "tabs tabs";align-items:center;column-gap:12px}
+.logo{grid-area:logo;display:flex;align-items:center;gap:8px;height:58px;font:400 19px/1 var(--font-head);white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.lang{grid-area:lang;display:flex;padding:3px;border:1px solid var(--line);border-radius:50px;background:var(--card)}
+.lang button{min-width:44px;min-height:36px;padding:0 10px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--dough)}
+.tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 -8px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--crust)}
+@media(min-width:820px){
+  .bar .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo tabs lang";column-gap:24px}
+  .logo{height:68px;font-size:21px}
+  .tabs{display:flex;justify-content:center;gap:6px;margin:0}
+  .tabs a{min-height:68px;padding:0 14px}
+}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a href="#home" class="logo" aria-label="The Pastechi House, home"><svg aria-hidden="true"><use href="#i-pastechi"/></svg>The Pastechi House</a>
+    <div class="lang" id="lang" role="group" aria-label="Language"></div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#home" data-page="home" data-t="nav_home">Home</a>
+      <a href="#menu" data-page="menu" data-t="nav_menu">Menu</a>
+      <a href="#reviews" data-page="reviews" data-t="nav_reviews">Reviews</a>
+      <a href="#visit" data-page="visit" data-t="nav_visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================================================= -->
+<!-- ===================== HOME ====================== -->
+<!-- ================================================= -->
+<style>
+.hero{padding:28px 0 44px}
+.hero .wrap{display:grid;gap:28px}
+.hero .sub{max-width:32rem;margin-top:14px;font-size:18px;color:var(--soft)}
+.hero .ctas{margin-top:22px}
+.gtk{margin-top:26px}
+.gtk h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.gtk ul{margin-top:10px;overflow:hidden}
+.gtk li{display:flex;align-items:center;gap:14px;padding:13px 16px;border-top:1px solid var(--line)}
+.gtk li:first-child{border-top:0}
+.gtk .dot{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--crust-light);color:var(--fried)}
+.gtk b{display:block;font-size:16px;line-height:1.3}
+.gtk span span{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.hero-media{aspect-ratio:4/3;border-radius:18px;box-shadow:var(--shadow)}
+@media(min-width:820px){
+  .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+  .hero-media{aspect-ratio:4/5}
+  .gtk ul{max-width:30rem}
+}
+
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.proof ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.proof a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:12px 6px;text-align:center;border-left:1px solid var(--line)}
+.proof li:first-child a{border-left:0}
+.proof a:hover{background:var(--dough)}
+.proof b{font:400 24px/1 var(--font-head)}
+.proof .stars{font-size:13px;letter-spacing:1px}
+.proof span{font-size:13px;color:var(--soft);line-height:1.25}
+
+.why{display:grid;gap:14px;margin-top:28px}
+.why .card h3{margin-top:12px}
+.why .card p{margin-top:6px}
+.why .dot{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--crust-light);color:var(--fried)}
+@media(min-width:820px){.why{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.gallery button{display:block;width:100%;text-align:left}
+.gallery .media{aspect-ratio:1/1;border-radius:12px}
+.gallery button:first-child{grid-column:span 2}
+.gallery button:first-child .media{aspect-ratio:16/10}
+.gallery button:last-child:nth-child(even){grid-column:span 2}
+.gallery button:last-child:nth-child(even) .media{aspect-ratio:16/9}
+@media(min-width:820px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gallery button:last-child:nth-child(even){grid-column:auto}.gallery button:last-child:nth-child(even) .media{aspect-ratio:1/1}.gallery button:first-child{grid-column:span 2;grid-row:span 2}.gallery button:first-child .media{aspect-ratio:auto;height:100%}}
+
+.band{background:var(--crust-light)}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-top:44px;padding-bottom:44px}
+.band .h2{margin:0}
+.band p{margin-top:6px;color:var(--soft)}
+</style>
+<main id="page-home" data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker"><svg class="ic"><use href="#i-pin"/></svg><span data-t="kicker">Downtown Oranjestad, Aruba</span></p>
+        <h1 class="h1" data-t="h1">Fresh pastechis on Main Street</h1>
+        <p class="sub" data-t="sub">Golden, flaky pastechis with a cold batido on the side. A favorite stop for locals and visitors in the heart of town.</p>
+        <div class="ctas">
+          <a href="#menu" class="btn btn-p" data-t="btn_menu">See the menu</a>
+          <a data-link="directions" class="btn btn-o"><svg class="ic"><use href="#i-pin"/></svg><span data-t="btn_dir">Get directions</span></a>
+        </div>
+        <!-- Good to know: the 3 things visitors can't find out anywhere right now -->
+        <div class="gtk">
+          <h2 data-t="gtk">Good to know</h2>
+          <ul class="card">
+            <li><span class="dot"><svg class="ic"><use href="#i-cash"/></svg></span><span><b data-t="cash">Cash only</b><span data-t="cash_sub">No cards, so bring cash</span></span></li>
+            <li><span class="dot"><svg class="ic"><use href="#i-clock"/></svg></span><span><b data-short-hours></b><span data-t="hours_sub">Opening hours</span></span></li>
+            <li><span class="dot"><svg class="ic"><use href="#i-cal"/></svg></span><span><b data-t="closed">Closed on Sundays</b><span data-t="closed_sub">Plan your visit Monday to Saturday</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="media hero-media" id="heroMedia"></div>
+    </div>
+  </section>
+
+  <!-- Ratings strip: numbers come from CONFIG.ratings -->
+  <section class="proof" aria-label="Ratings">
+    <div class="wrap">
+      <ul>
+        <li><a data-link="google"><b data-score="google"></b><span class="stars" data-stars="google"></span><span><span data-count="google"></span> · Google</span></a></li>
+        <li><a data-link="tripadvisor"><b data-score="tripadvisor"></b><span class="stars" data-stars="tripadvisor"></span><span><span data-count="tripadvisor"></span> · Tripadvisor</span></a></li>
+        <li><a data-link="fodors"><b data-t="bestbet">Best Bet</b><span>Fodor's Travel</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <p class="kicker" data-t="why_k">A local favorite</p>
+      <h2 class="h2" data-t="why_h">Why people line up</h2>
+      <p class="lead" data-t="why_lead">Fodor's lists it as a Best Bet and a popular local pit stop, and locals often line up at the counter.</p>
+      <div class="why">
+        <article class="card pad"><span class="dot"><svg class="ic" style="width:28px;height:28px"><use href="#i-pastechi"/></svg></span><h3 class="h3" data-t="w1">Flaky, golden pastry</h3><p class="soft" data-t="w1p">It's the first thing reviewers mention: crisp outside, soft inside.</p></article>
+        <article class="card pad"><span class="dot"><svg class="ic"><use href="#i-check"/></svg></span><h3 class="h3" data-t="w2">Fillings for everyone</h3><p class="soft" data-t="w2p">Beef, ham &amp; cheese, plus vegetarian and vegan options.</p></article>
+        <article class="card pad"><span class="dot"><svg class="ic"><use href="#i-arrow"/></svg></span><h3 class="h3" data-t="w3">Batidos and crab cakes to go</h3><p class="soft" data-t="w3p">Add a fruit shake, and don't skip the spicy garlic sauce.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="kicker" data-t="gal_k">At the counter</p>
+      <h2 class="h2" data-t="gal_h">A look inside</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div><h2 class="h2" data-t="band_h">Find us on Main Street</h2><p data-t="band_p">Walking distance from the cruise terminal and downtown shops.</p></div>
+      <a href="#visit" class="btn btn-p"><span data-t="band_btn">Plan your visit</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<!-- ================================================= -->
+<!-- ===================== MENU ====================== -->
+<!-- ================================================= -->
+<style>
+.intro{padding:40px 0 8px}
+.note{display:flex;gap:12px;margin-top:22px;padding:14px 16px;border:1.5px dashed rgba(168,86,28,.45);border-radius:12px;background:#FFF6E3;font-size:15px}
+.note svg{color:var(--fried);margin-top:3px}
+.menu{display:grid;gap:16px;margin-top:28px}
+.menu .card{padding:22px 22px 10px}
+.menu .gnote{margin-top:4px;font-size:15px;color:var(--soft)}
+.menu ul{margin-top:12px}
+.menu li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.menu li .nm{font-weight:600}
+.menu li .fill{flex:1;border-bottom:1.5px dotted rgba(43,29,20,.25);transform:translateY(-4px)}
+.menu li .pr{font-weight:600;white-space:nowrap}
+.menu li .pr.ph-txt{font:500 14px ui-monospace,Consolas,monospace;color:var(--fried)}
+.sauce{margin-top:16px;padding:22px;border-left:5px solid var(--fried)}
+.sauce p{margin-top:6px}
+@media(min-width:820px){.intro{padding:64px 0 8px}.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.menu>:first-child{grid-row:span 2}}
+</style>
+<main id="page-menu" data-view="menu" hidden>
+  <section class="intro">
+    <div class="wrap">
+      <p class="kicker" data-t="nav_menu">Menu</p>
+      <h1 class="h1" data-t="menu_h">What's on the counter</h1>
+      <p class="note"><svg class="ic"><use href="#i-clock"/></svg><span data-t="menu_note">Sample menu, to be confirmed with The Pastechi House. Anything marked [price] is a placeholder.</span></p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:8px">
+    <div class="wrap">
+      <div class="menu" id="menuList"></div>
+      <div class="card sauce">
+        <h3 class="h3" data-t="sauce_h">Don't skip the garlic sauce</h3>
+        <p class="soft" data-t="sauce_p">Their spicy garlic sauce is a favorite in the reviews.</p>
+      </div>
+      <p class="note" style="border-style:solid;background:var(--card)"><svg class="ic"><use href="#i-cash"/></svg><span><b data-t="cash">Cash only</b> · <span data-t="cash_sub">No cards, so bring cash</span></span></p>
+    </div>
+  </section>
+</main>
+
+<!-- ================================================= -->
+<!-- ==================== REVIEWS ==================== -->
+<!-- ================================================= -->
+<style>
+.rates{display:grid;gap:16px;margin-top:28px}
+.rate{display:flex;flex-direction:column;gap:6px;padding:24px}
+.rate .src{font-weight:700;color:var(--soft)}
+.rate .big{display:flex;align-items:center;gap:14px;margin-top:4px}
+.rate .big b{font:400 58px/1 var(--font-head)}
+.rate .stars{font-size:22px}
+.rate .btn{margin-top:14px;align-self:flex-start}
+.themes{display:grid;gap:10px;margin-top:24px}
+.themes li{display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:600}
+.themes svg{color:var(--sea)}
+@media(min-width:820px){.rates{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+</style>
+<main id="page-reviews" data-view="reviews" hidden>
+  <section class="intro">
+    <div class="wrap">
+      <p class="kicker" data-t="nav_reviews">Reviews</p>
+      <h1 class="h1" data-t="rev_h">Loved by locals and visitors</h1>
+      <p class="lead"><span data-t="rev_lead">Ratings from Google and Tripadvisor, as of</span> <span data-asof></span>. <span data-t="rev_lead2">Tap a card to read the real reviews.</span></p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:8px">
+    <div class="wrap">
+      <div class="rates">
+        <article class="card rate"><span class="src">Google</span><div class="big"><b data-score="google"></b><span class="stars" data-stars="google"></span></div><span class="soft"><span data-count="google"></span></span><a data-link="google" class="btn btn-p"><span data-t="read_g">Read on Google</span><svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="card rate"><span class="src">Tripadvisor</span><div class="big"><b data-score="tripadvisor"></b><span class="stars" data-stars="tripadvisor"></span></div><span class="soft"><span data-count="tripadvisor"></span></span><a data-link="tripadvisor" class="btn btn-p"><span data-t="read_t">Read on Tripadvisor</span><svg class="ic"><use href="#i-arrow"/></svg></a></article>
+        <article class="card rate"><span class="src">Fodor's Travel</span><div class="big"><b style="font-size:40px" data-t="bestbet">Best Bet</b></div><span class="soft" data-t="fodors_p">Listed in Fodor's guide to Aruba's restaurants.</span><a data-link="fodors" class="btn btn-o"><span data-t="read_f">View on Fodor's</span><svg class="ic"><use href="#i-arrow"/></svg></a></article>
+      </div>
+      <h2 class="h2" style="margin-top:56px" data-t="themes_h">What reviewers often mention</h2>
+      <p class="lead small" data-t="themes_note">A summary in our own words, not quotes.</p>
+      <ul class="themes">
+        <li class="card"><svg class="ic"><use href="#i-check"/></svg><span data-t="t1">The flaky pastry</span></li>
+        <li class="card"><svg class="ic"><use href="#i-check"/></svg><span data-t="t2">Friendly service</span></li>
+        <li class="card"><svg class="ic"><use href="#i-check"/></svg><span data-t="t3">A small, clean space</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ================================================= -->
+<!-- ===================== VISIT ===================== -->
+<!-- ================================================= -->
+<style>
+.visit{display:grid;gap:20px;margin-top:28px}
+.map{aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--flour)}
+.map iframe{width:100%;height:100%;border:0}
+.info{padding:8px 22px 22px}
+.info .row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.info .row>svg{margin-top:3px;color:var(--sea)}
+.info .lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.info .val{display:block;margin-top:2px;font-weight:600}
+.hours{width:100%;margin-top:4px;border-collapse:collapse;font-size:16px}
+.hours td{padding:3px 0}
+.hours td:last-child{text-align:right;font-weight:600}
+.info .ctas{margin-top:20px}
+.info .ctas .btn{flex:1 1 180px}
+.tbc{display:inline-block;margin-top:6px;font-size:13px;color:var(--fried)}
+@media(min-width:820px){.visit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:stretch}.map{aspect-ratio:auto;min-height:520px}}
+</style>
+<main id="page-visit" data-view="visit" hidden>
+  <section class="intro">
+    <div class="wrap">
+      <p class="kicker" data-t="nav_visit">Visit</p>
+      <h1 class="h1" data-t="visit_h">Come by for a pastechi</h1>
+      <p class="lead" data-t="visit_lead">Right on Main Street in downtown Oranjestad. Look for the big smiling pastechi sign.</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:8px">
+    <div class="wrap visit">
+      <div class="map"><iframe id="mapFrame" title="Map: The Pastechi House, Oranjestad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="card info">
+        <div class="row"><svg class="ic"><use href="#i-pin"/></svg><div><span class="lbl" data-t="l_addr">Address</span><span class="val" data-address></span></div></div>
+        <div class="row"><svg class="ic"><use href="#i-clock"/></svg><div style="flex:1"><span class="lbl" data-t="l_hours">Hours</span><table class="hours" id="hoursTable"></table><span class="tbc" data-t="tbc">Hours to be confirmed</span></div></div>
+        <div class="row"><svg class="ic"><use href="#i-cash"/></svg><div><span class="lbl" data-t="l_pay">Payment</span><span class="val" data-t="cash">Cash only</span></div></div>
+        <div class="row"><svg class="ic"><use href="#i-phone"/></svg><div><span class="lbl" data-t="l_phone">Phone</span><a class="val link" data-link="tel" data-phone></a></div></div>
+        <div class="ctas">
+          <a data-link="directions" class="btn btn-p"><svg class="ic"><use href="#i-pin"/></svg><span data-t="btn_dir">Get directions</span></a>
+          <a data-link="tel" class="btn btn-o"><svg class="ic"><use href="#i-phone"/></svg><span data-t="btn_call">Call us</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER (all pages) ============ -->
+<style>
+.foot{background:var(--flour);border-top:1px solid var(--line);font-size:15px}
+.foot .top{display:grid;gap:20px;padding-top:40px;padding-bottom:28px}
+.foot .name{display:flex;align-items:center;gap:8px;font:400 20px/1 var(--font-head)}
+.foot .name svg{width:32px;height:32px}
+.foot address{margin-top:10px;font-style:normal;color:var(--soft)}
+.foot .fb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:50px;background:var(--card);font-weight:600;width:fit-content}
+.foot .fb:hover{border-color:var(--fried)}
+.foot .credit{padding-top:16px;padding-bottom:20px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);opacity:.85}
+@media(min-width:820px){.foot .top{grid-template-columns:1fr auto;align-items:center}}
+/* Sticky Call / Directions bar on phones */
+.quick{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(251,246,236,.97);border-top:1px solid var(--line)}
+.quick .btn{min-height:48px;padding:0 12px}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+@media(min-width:820px){.quick{display:none}body{padding-bottom:0}}
+html.lock .quick{display:none}
+</style>
+<footer class="foot">
+  <div class="wrap top">
+    <div>
+      <p class="name"><svg aria-hidden="true"><use href="#i-pastechi"/></svg>The Pastechi House</p>
+      <address><span data-address></span><br><a data-link="tel" data-phone></a></address>
+    </div>
+    <a data-link="facebook" class="fb"><svg class="ic"><use href="#i-fb"/></svg>Facebook</a>
+  </div>
+  <!-- DEMO credit: keep it small -->
+  <p class="wrap credit">Concept demo by HIXZ Media</p>
+</footer>
+<nav class="quick" aria-label="Quick actions">
+  <a data-link="tel" class="btn btn-o"><svg class="ic"><use href="#i-phone"/></svg><span data-t="btn_call">Call us</span></a>
+  <a data-link="directions" class="btn btn-p"><svg class="ic"><use href="#i-pin"/></svg><span data-t="q_dir">Directions</span></a>
+</nav>
+
+<!-- ============ PHOTO VIEWER ============ -->
+<style>
+.modal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#1b130d;color:#fff}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85)}
+.mbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}
+.mbtn:hover{background:rgba(255,255,255,.24)}
+.lbimg{flex:1;min-height:0;display:grid;place-items:center;padding:8px 16px}
+.lbimg img{max-width:min(100%,1100px);max-height:100%;object-fit:contain;border-radius:8px}
+.lbnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px 20px}
+.lbnav p{text-align:center;font-size:15px}
+</style>
+<div id="lightbox" class="modal" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="mbar"><span id="lbcount"></span><button type="button" class="mbtn" id="lbclose" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="lbimg"><img id="lbimg" alt=""></div>
+  <div class="lbnav">
+    <button type="button" class="mbtn" id="lbprev" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button>
+    <p id="lbcap"></p>
+    <button type="button" class="mbtn" id="lbnext" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button>
+  </div>
+</div>
+
+<script>
+{
+  // =====================================================================
+  // ===================== SWAP: business details ========================
+  // =====================================================================
+  const Q = encodeURIComponent('The Pastechi House, Caya G.F. Betico Croes 42, Oranjestad, Aruba');
+  const CONFIG = {
+    name:      'The Pastechi House',
+    address:   'Caya G.F. Betico Croes 42, Oranjestad, Aruba',
+    phone:     '+297 582 4242',                 // shown on the page
+    tel:       '+2975824242',                   // used for tap-to-call
+    facebook:  'https://www.facebook.com/thepastechihouse',
+    directions:`https://www.google.com/maps/dir/?api=1&destination=${Q}`,
+    mapEmbed:  `https://maps.google.com/maps?q=${Q}&z=17&output=embed`,
+    google:    `https://www.google.com/maps/search/?api=1&query=${Q}`,
+    // TODO: replace with the exact Tripadvisor page URL (copy it from your browser) — this is a search link for now
+    tripadvisor:'https://www.tripadvisor.com/Search?q=The%20Pastechi%20House%20Oranjestad',
+    fodors:    'https://www.fodors.com/world/caribbean/aruba/restaurants/reviews/the-pastechi-house-s647673',
+
+    // Ratings: re-check the numbers the day before the pitch
+    ratings: {
+      google:      { score: 4.4, count: 571 },
+      tripadvisor: { score: 4.5, count: 328 },
+      asOf: { en: 'December 2026', pap: 'december 2026' }
+    },
+
+    // Hours — TO BE CONFIRMED (one online guide says Mon–Sat 7 AM–7 PM; ask the owner)
+    shortHours: { en: 'Mon–Sat, 8 AM–5 PM', pap: 'Djaluna–djasabra, 8:00–17:00' },
+    hours: [
+      { days: { en: 'Monday – Saturday', pap: 'Djaluna – djasabra' }, time: { en: '8 AM – 5 PM', pap: '8:00 – 17:00' } },
+      { days: { en: 'Sunday', pap: 'Diadomingo' },                   time: { en: 'Closed', pap: 'Cera' } }
+    ],
+
+    // Languages shown in the toggle. Add 'nl' or 'es' here once their text in T is filled in.
+    languages: ['en', 'pap'],
+
+    // true  = empty photo slots show the file path to add (handy while building)
+    // false = empty slots show a neat "Photo coming soon" tile  ← set to false before the pitch
+    showFilePaths: true
+  };
+
+  // ===================== SWAP: hero =====================
+  // photo: name of a photo in assets/photos/ (uses name-sm.jpg on phones, name.jpg on big screens)
+  // video: optional silent loop, e.g. 'assets/videos/hero-loop.mp4' (H.264, faststart, ~1–1.5 MB). Leave '' for photo only.
+  const HERO = {
+    photo: 'storefront',
+    video: '',
+    sample: false,                                  // true shows a small "Sample photo" tag
+    alt: 'The Pastechi House storefront on Caya G.F. Betico Croes'
+  };
+
+  // ===================== SWAP: photos =====================
+  // Each needs assets/photos/name-sm.jpg (800px) and assets/photos/name.jpg (1920px). Lowercase, hyphens.
+  // sample: true  → shows a small "Sample photo" tag (use for stock photos until you shoot the real ones)
+  // credit:       → where a stock photo came from (Unsplash/Pexels link), so you can swap it later
+  const PHOTOS = [
+    { name: 'pastechi-tray',   sample: true, credit: '', caption: { en: 'Fresh from the fryer', pap: 'Fresco y caliente' }, alt: 'A tray of golden fried pastries' },
+    { name: 'batido',          sample: true, credit: '', caption: { en: 'Batidos',              pap: 'Batido' },                  alt: 'A cold fruit shake in a cup' },
+    { name: 'counter',         sample: true, credit: '', caption: { en: 'At the counter',       pap: 'Na e mostrador' },          alt: 'A small snack counter' },
+    { name: 'crab-cakes',      sample: true, credit: '', caption: { en: 'Crab cakes to go',     pap: 'Crab cake pa hiba' },       alt: 'Small golden crab cakes' },
+    { name: 'garlic-sauce',    sample: true, credit: '', caption: { en: 'Spicy garlic sauce',   pap: 'Salsa di konofló picante' }, alt: 'A small cup of garlic sauce' },
+    { name: 'main-street',     sample: false, credit: '', caption: { en: 'Main Street, Oranjestad', pap: 'Caya Grandi, Playa' },  alt: 'Main Street in downtown Oranjestad' }
+  ];
+
+  // ===================== SWAP: menu =====================
+  // SAMPLE MENU — only items we know about. Keep '[price]' until the owner confirms.
+  const MENU = [
+    { title: { en: 'Pastechis', pap: 'Pastechi' },
+      note:  { en: 'Fried golden, with lots of fillings to choose from.', pap: 'Fri te dorado, cu hopi relleno pa scoge.' },
+      items: [
+        { name: { en: 'Beef',          pap: 'Carni' },          price: '[price]' },
+        { name: { en: 'Ham & cheese',  pap: 'Ham cu keshi' },   price: '[price]' },
+        { name: { en: 'Vegetarian',    pap: 'Vegetariano' },    price: '[price]' },
+        { name: { en: 'Vegan',         pap: 'Vegano' },         price: '[price]' },
+        { name: { en: '[More fillings]', pap: '[Mas relleno]' }, price: '[price]' }
+      ] },
+    { title: { en: 'Batidos', pap: 'Batido' },
+      note:  { en: 'Cold fruit shakes.', pap: 'Batido di fruta friw.' },
+      items: [
+        { name: { en: '[Flavor]', pap: '[Smak]' }, price: '[price]' },
+        { name: { en: '[Flavor]', pap: '[Smak]' }, price: '[price]' }
+      ] },
+    { title: { en: 'To go', pap: 'Pa hiba' },
+      note:  { en: 'Easy to take with you.', pap: 'Facil pa hiba cu bo.' },
+      items: [
+        { name: { en: 'Crab cakes', pap: 'Crab cake' }, price: '[price]' }
+      ] }
+    // The Aruba.com listing also mentions: croquettes & bitterballen, tequeños, cheese balls, toasties,
+    // milkshakes, ice cream sodas, iced coffee and frappés. Add them here only after the owner confirms.
+  ];
+
+  // ===================== SWAP: page text =====================
+  // en = English, pap = Papiamento (DRAFT — have it checked by a native speaker before showing it).
+  // nl / es: add the same keys to switch them on, then add 'nl' / 'es' to CONFIG.languages.
+  const T = {
+    en: {
+      nav_home: 'Home', nav_menu: 'Menu', nav_reviews: 'Reviews', nav_visit: 'Visit',
+      kicker: 'Downtown Oranjestad, Aruba',
+      h1: 'Fresh pastechis on Main Street',
+      sub: 'Golden, flaky pastechis with a cold batido on the side. A favorite stop for locals and visitors in the heart of town.',
+      btn_menu: 'See the menu', btn_dir: 'Get directions', btn_call: 'Call us', q_dir: 'Directions',
+      gtk: 'Good to know',
+      cash: 'Cash only', cash_sub: 'No cards, so bring cash',
+      hours_sub: 'Opening hours', closed: 'Closed on Sundays', closed_sub: 'Plan your visit Monday to Saturday',
+      bestbet: 'Best Bet', reviews: 'reviews',
+      why_k: 'A local favorite', why_h: 'Why people line up',
+      why_lead: "Fodor's lists it as a Best Bet and a popular local pit stop, and locals often line up at the counter.",
+      w1: 'Flaky, golden pastry', w1p: "It's the first thing reviewers mention.",
+      w2: 'Fillings for everyone', w2p: 'Beef, ham & cheese, plus vegetarian and vegan options.',
+      w3: 'Batidos and crab cakes to go', w3p: "Add a fruit shake, and don't skip the spicy garlic sauce.",
+      gal_k: 'At the counter', gal_h: 'A look inside',
+      band_h: 'Find us on Main Street', band_p: 'In the heart of downtown Oranjestad.', band_btn: 'Plan your visit',
+      menu_h: "What's on the counter",
+      menu_note: 'Sample menu, to be confirmed with The Pastechi House. Anything marked [price] is a placeholder.',
+      sauce_h: "Don't skip the garlic sauce", sauce_p: 'Their spicy garlic sauce is a favorite in the reviews.',
+      rev_h: 'Loved by locals and visitors', rev_lead: 'Ratings from Google and Tripadvisor, as of', rev_lead2: 'Tap a card to read the real reviews.',
+      read_g: 'Read on Google', read_t: 'Read on Tripadvisor', read_f: "View on Fodor's",
+      fodors_p: "Listed in Fodor's guide to Aruba's restaurants.",
+      themes_h: 'What reviewers often mention', themes_note: 'A summary in our own words, not quotes.',
+      t1: 'The flaky pastry', t2: 'Friendly service', t3: 'A small, clean space',
+      visit_h: 'Come by for a pastechi', visit_lead: 'Right on Main Street in downtown Oranjestad. Look for the big smiling pastechi sign.',
+      l_addr: 'Address', l_hours: 'Hours', l_pay: 'Payment', l_phone: 'Phone', tbc: 'Hours to be confirmed',
+      ph: 'Photo coming soon', sample: 'Sample photo'
+    },
+    pap: {
+      nav_home: 'Inicio', nav_menu: 'Menu', nav_reviews: 'Reseña', nav_visit: 'Bishita',
+      kicker: 'Centro di Playa, Aruba',
+      h1: 'Pastechi fresco na Caya Grandi',
+      sub: 'Pastechi dorado y crocante, cu un batido friw banda. Un stop favorito pa local y bishitante den curason di Playa.',
+      btn_menu: 'Mira e menu', btn_dir: 'Haña direccion', btn_call: 'Yama nos', q_dir: 'Direccion',
+      gtk: 'Bon pa sa',
+      cash: 'Cash so', cash_sub: 'Nos no ta acepta carchi, trece cash',
+      hours_sub: 'Horario', closed: 'Cera diadomingo', closed_sub: 'Bin bishita nos djaluna te djasabra',
+      bestbet: 'Best Bet', reviews: 'reseña',
+      why_k: 'Un favorito local', why_h: 'Pakiko hende ta haci fila',
+      why_lead: "Fodor's ta yam'é un 'Best Bet' y un stop popular pa local, y hopi biaha local ta haci fila na e mostrador.",
+      w1: 'Masa dorado y crocante', w1p: 'Esaki ta e prome cos cu hende ta menciona.',
+      w2: 'Relleno pa tur hende', w2p: 'Carni, ham cu keshi, y opcion vegetariano y vegano.',
+      w3: 'Batido y crab cake pa hiba', w3p: 'Tuma un batido di fruta, y no lubida e salsa di konofló picante.',
+      gal_k: 'Na e mostrador', gal_h: 'Un bista paden',
+      band_h: 'Haña nos na Caya Grandi', band_p: 'Den curason di centro di Playa.', band_btn: 'Planea bo bishita',
+      menu_h: 'Loque tin na e mostrador',
+      menu_note: 'Menu di ehempel, pa confirma cu The Pastechi House. Tur cos cu ta bisa [price] ta solamente un ehempel.',
+      sauce_h: 'No lubida e salsa di konofló', sauce_p: 'Nan salsa di konofló picante ta un favorito den e reseñanan.',
+      rev_h: 'Stima pa local y bishitante', rev_lead: 'Rating di Google y Tripadvisor, di', rev_lead2: 'Primi riba un karchi pa lesa e reseñanan real.',
+      read_g: 'Lesa riba Google', read_t: 'Lesa riba Tripadvisor', read_f: "Mira riba Fodor's",
+      fodors_p: "Ta den e guia di Fodor's di restaurantnan di Aruba.",
+      themes_h: 'Loque reseñanan ta menciona hopi', themes_note: 'Un resumen den nos mes palabranan, no ta cita.',
+      t1: 'E masa crocante', t2: 'Servicio amabel', t3: 'Un lugar chikito y limpi',
+      visit_h: 'Pasa pa un pastechi', visit_lead: 'Mesora na Caya Grandi, den centro di Playa. Wak pa e bord grandi di e pastechi cu ta hari.',
+      l_addr: 'Adres', l_hours: 'Horario', l_pay: 'Pago', l_phone: 'Telefon', tbc: 'Horario pa confirma',
+      ph: 'Potret ta bin pronto', sample: 'Potret di ehempel'
+    },
+    nl: {}, es: {}
+  };
+  // =====================================================================
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  let lang = 'en';
+  try { const saved = localStorage.getItem('ph-lang'); if (saved && CONFIG.languages.includes(saved)) lang = saved; } catch (e) {}
+  const t = k => (T[lang] && T[lang][k]) || T.en[k] || '';
+  const L = v => (v && typeof v === 'object') ? (v[lang] || v.en || '') : (v || '');
+
+  // --- Links from CONFIG ---
+  const hrefs = { directions: CONFIG.directions, google: CONFIG.google, tripadvisor: CONFIG.tripadvisor, fodors: CONFIG.fodors, facebook: CONFIG.facebook, tel: 'tel:' + CONFIG.tel };
+  $$('[data-link]').forEach(a => { const h = hrefs[a.dataset.link]; if (!h) return; a.href = h; if (!h.startsWith('tel:')) { a.target = '_blank'; a.rel = 'noopener'; } });
+  $$('[data-address]').forEach(el => el.textContent = CONFIG.address);
+  $$('[data-phone]').forEach(el => el.textContent = CONFIG.phone);
+  $$('[data-stars]').forEach(el => { const r = CONFIG.ratings[el.dataset.stars]; el.innerHTML = '★★★★★<i>★★★★★</i>'; el.querySelector('i').style.width = (r.score / 5 * 100) + '%'; el.setAttribute('aria-hidden', 'true'); });
+  $$('[data-score]').forEach(el => el.textContent = CONFIG.ratings[el.dataset.score].score.toFixed(1));
+
+  // --- Media helper: <div class="media"> with small/large image (+ optional video) and a placeholder ---
+  function fillMedia(m, { name, video, alt, sample, eager }) {
+    const sm = `assets/photos/${name}-sm.jpg`, lg = `assets/photos/${name}.jpg`;
+    m.dataset.src = video || sm;
+    const img = document.createElement('img');
+    img.alt = alt || ''; img.decoding = 'async'; if (!eager) img.loading = 'lazy';
+    img.srcset = `${sm} 800w, ${lg} 1920w`; img.sizes = '(min-width: 820px) 50vw, 100vw'; img.src = sm;
+    m.appendChild(img);
+    if (video) {
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'metadata'; v.poster = sm; v.src = video;
+      v.setAttribute('aria-hidden', 'true'); m.appendChild(v);
+      v.addEventListener('error', () => v.remove());
+    }
+    if (sample) { const tg = document.createElement('span'); tg.className = 'tag'; tg.dataset.t = 'sample'; m.appendChild(tg); }
+    const ph = document.createElement('div'); ph.className = 'ph';
+    ph.innerHTML = '<svg aria-hidden="true"><use href="#i-pastechi"/></svg><span data-t="ph"></span>' + (CONFIG.showFilePaths ? '<code></code>' : '');
+    if (CONFIG.showFilePaths) ph.querySelector('code').textContent = `${lg} + ${name}-sm.jpg`;
+    m.appendChild(ph);
+    img.addEventListener('error', () => m.classList.add('is-missing'));
+    img.addEventListener('load', () => m.classList.remove('is-missing'));
+  }
+
+  // --- Hero ---
+  fillMedia($('#heroMedia'), { name: HERO.photo, video: HERO.video, alt: HERO.alt, sample: HERO.sample, eager: true });
+
+  // --- Gallery ---
+  const gal = $('#gallery');
+  PHOTOS.forEach((p, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+    const m = document.createElement('div'); m.className = 'media';
+    fillMedia(m, { name: p.name, alt: p.alt, sample: p.sample });
+    const cap = document.createElement('span'); cap.className = 'cap'; cap.dataset.cap = i; m.appendChild(cap);
+    b.appendChild(m); gal.appendChild(b);
+  });
+
+  // --- Menu ---
+  function renderMenu() {
+    const box = $('#menuList'); box.innerHTML = '';
+    MENU.forEach(g => {
+      const c = document.createElement('article'); c.className = 'card';
+      const h = document.createElement('h2'); h.className = 'h3'; h.textContent = L(g.title);
+      const n = document.createElement('p'); n.className = 'gnote'; n.textContent = L(g.note);
+      const ul = document.createElement('ul');
+      g.items.forEach(it => {
+        const li = document.createElement('li');
+        const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = L(it.name);
+        const fill = document.createElement('span'); fill.className = 'fill';
+        const pr = document.createElement('span'); pr.className = 'pr'; pr.textContent = L(it.price);
+        if (pr.textContent.startsWith('[')) pr.classList.add('ph-txt');
+        li.append(nm, fill, pr); ul.appendChild(li);
+      });
+      c.append(h, n, ul); box.appendChild(c);
+    });
+  }
+
+  // --- Hours table ---
+  function renderHours() {
+    const tb = $('#hoursTable'); tb.innerHTML = '';
+    CONFIG.hours.forEach(r => { const tr = tb.insertRow(); tr.insertCell().textContent = L(r.days); tr.insertCell().textContent = L(r.time); });
+  }
+
+  // --- Language ---
+  const langBox = $('#lang');
+  CONFIG.languages.forEach(code => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.lang = code; b.textContent = code.toUpperCase();
+    b.addEventListener('click', () => setLang(code)); langBox.appendChild(b);
+  });
+  if (CONFIG.languages.length < 2) langBox.hidden = true;
+
+  function applyLang() {
+    document.documentElement.lang = lang === 'pap' ? 'pap' : lang;
+    $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+    $$('[data-short-hours]').forEach(el => el.textContent = L(CONFIG.shortHours));
+    $$('[data-asof]').forEach(el => el.textContent = L(CONFIG.ratings.asOf));
+    $$('[data-count]').forEach(el => el.textContent = CONFIG.ratings[el.dataset.count].count.toLocaleString('en-US') + ' ' + t('reviews'));
+    $$('[data-cap]').forEach(el => el.textContent = L(PHOTOS[el.dataset.cap].caption));
+    $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    renderMenu(); renderHours();
+  }
+  function setLang(code) { lang = code; try { localStorage.setItem('ph-lang', code); } catch (e) {} applyLang(); }
+  applyLang();
+
+  // --- Pages ---
+  const views = { home: $('#page-home'), menu: $('#page-menu'), reviews: $('#page-reviews'), visit: $('#page-visit') };
+  let mapLoaded = false;
+  function route() {
+    const h = location.hash.slice(1);
+    const page = views[h] ? h : 'home';
+    Object.entries(views).forEach(([k, v]) => v.hidden = k !== page);
+    $$('[data-page]').forEach(a => a.dataset.page === page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (page === 'visit' && !mapLoaded) { $('#mapFrame').src = CONFIG.mapEmbed; mapLoaded = true; }   // map loads only when needed
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  addEventListener('hashchange', route); route();
+
+  // --- Photo viewer ---
+  const lb = $('#lightbox'), lbimg = $('#lbimg'); let cur = 0, lastFocus = null;
+  const shown = () => $$('#gallery button').filter(b => !b.querySelector('.media').classList.contains('is-missing'));
+  function show(i) {
+    const list = shown(); if (!list.length) return;
+    cur = (i + list.length) % list.length; const p = PHOTOS[list[cur].dataset.i];
+    lbimg.src = `assets/photos/${p.name}.jpg`; lbimg.alt = p.alt;
+    $('#lbcount').textContent = `${cur + 1} / ${list.length}`; $('#lbcap').textContent = L(p.caption);
+  }
+  function close() { lb.hidden = true; document.documentElement.classList.remove('lock'); lbimg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+  gal.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.querySelector('.media').classList.contains('is-missing')) return;
+    lastFocus = b; lb.hidden = false; document.documentElement.classList.add('lock'); show(shown().indexOf(b)); $('#lbclose').focus();
+  });
+  $('#lbclose').addEventListener('click', close);
+  $('#lbprev').addEventListener('click', () => show(cur - 1));
+  $('#lbnext').addEventListener('click', () => show(cur + 1));
+  let sx = null;
+  lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+}
+</script>
+</body>
+</html>

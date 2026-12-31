@@ -95,7 +95,7 @@ img,video,svg,iframe{display:block}
       HERO     ← hero photo / video
       PHOTOS   ← photo slots (assets/photos/name-sm.jpg 800px + name.jpg 1920px)
       MENU     ← sample menu (placeholders until confirmed)
-      T        ← all page text in English (en) and Papiamento (pap)
+      T        ← all page text in English (en), Papiamento (pap) and Dutch (nl)
   - Any text marked [price] or "to be confirmed" is a placeholder. Never fill it in without the owner's OK.
   ============================================================
 -->
@@ -470,18 +470,18 @@ html.lock .quick{display:none}
     ratings: {
       google:      { score: 4.4, count: 571 },
       tripadvisor: { score: 4.5, count: 328 },
-      asOf: { en: 'December 2026', pap: 'december 2026' }
+      asOf: { en: 'December 2026', pap: 'december 2026', nl: 'december 2026' }
     },
 
     // Hours — TO BE CONFIRMED (one online guide says Mon–Sat 7 AM–7 PM; ask the owner)
-    shortHours: { en: 'Mon–Sat, 8 AM–5 PM', pap: 'Djaluna–djasabra, 8:00–17:00' },
+    shortHours: { en: 'Mon–Sat, 8 AM–5 PM', pap: 'Djaluna–djasabra, 8:00–17:00', nl: 'Ma–za, 8:00–17:00' },
     hours: [
-      { days: { en: 'Monday – Saturday', pap: 'Djaluna – djasabra' }, time: { en: '8 AM – 5 PM', pap: '8:00 – 17:00' } },
-      { days: { en: 'Sunday', pap: 'Diadomingo' },                   time: { en: 'Closed', pap: 'Cera' } }
+      { days: { en: 'Monday – Saturday', pap: 'Djaluna – djasabra', nl: 'Maandag – zaterdag' }, time: { en: '8 AM – 5 PM', pap: '8:00 – 17:00', nl: '8:00 – 17:00' } },
+      { days: { en: 'Sunday', pap: 'Diadomingo', nl: 'Zondag' },                   time: { en: 'Closed', pap: 'Cera', nl: 'Gesloten' } }
     ],
 
-    // Languages shown in the toggle. Add 'nl' or 'es' here once their text in T is filled in.
-    languages: ['en', 'pap'],
+    // Languages shown in the toggle (English, Papiamento, Dutch).
+    languages: ['en', 'pap', 'nl'],
 
     // true  = empty photo slots show the file path to add (handy while building)
     // false = empty slots show a neat "Photo coming soon" tile  ← set to false before the pitch
@@ -505,36 +505,36 @@ html.lock .quick{display:none}
   // sample: true  → shows a small "Sample photo" tag (use for stock photos until you shoot the real ones)
   // credit:       → where a stock photo came from (Unsplash/Pexels link), so you can swap it later
   const PHOTOS = [
-    { name: 'pastechi-box',    sample: true, credit: 'https://www.pexels.com/photo/10970323/', caption: { en: 'Fresh from the fryer', pap: 'Fresco y caliente' }, alt: 'Fried pastries in a paper takeaway tray' },
-    { name: 'batido',          sample: true, credit: '', caption: { en: 'Batidos',              pap: 'Batido' },                  alt: 'A cold fruit shake in a cup' },
-    { name: 'counter',         sample: true, credit: '', caption: { en: 'At the counter',       pap: 'Na e mostrador' },          alt: 'A small snack counter' },
-    { name: 'crab-cakes',      sample: true, credit: '', caption: { en: 'Crab cakes to go',     pap: 'Crab cake pa hiba' },       alt: 'Small golden crab cakes' },
-    { name: 'garlic-sauce',    sample: true, credit: '', caption: { en: 'Spicy garlic sauce',   pap: 'Salsa di konofló picante' }, alt: 'A small cup of garlic sauce' },
-    { name: 'main-street',     sample: false, credit: '', caption: { en: 'Main Street, Oranjestad', pap: 'Caya Grandi, Playa' },  alt: 'Main Street in downtown Oranjestad' }
+    { name: 'pastechi-box',    sample: true, credit: 'https://www.pexels.com/photo/10970323/', caption: { en: 'Fresh from the fryer', pap: 'Fresco y caliente', nl: 'Vers uit de frituur' }, alt: 'Fried pastries in a paper takeaway tray' },
+    { name: 'batido',          sample: true, credit: '', caption: { en: 'Batidos',              pap: 'Batido', nl: 'Batido’s' },                  alt: 'A cold fruit shake in a cup' },
+    { name: 'counter',         sample: true, credit: '', caption: { en: 'At the counter',       pap: 'Na e mostrador', nl: 'Aan de balie' },          alt: 'A small snack counter' },
+    { name: 'crab-cakes',      sample: true, credit: '', caption: { en: 'Crab cakes to go',     pap: 'Crab cake pa hiba', nl: 'Crab cakes om mee te nemen' },       alt: 'Small golden crab cakes' },
+    { name: 'garlic-sauce',    sample: true, credit: '', caption: { en: 'Spicy garlic sauce',   pap: 'Salsa di konofló picante', nl: 'Pittige knoflooksaus' }, alt: 'A small cup of garlic sauce' },
+    { name: 'main-street',     sample: false, credit: '', caption: { en: 'Main Street, Oranjestad', pap: 'Caya Grandi, Playa', nl: 'Main Street, Oranjestad' },  alt: 'Main Street in downtown Oranjestad' }
   ];
 
   // ===================== SWAP: menu =====================
   // SAMPLE MENU — only items we know about. Keep '[price]' until the owner confirms.
   const MENU = [
-    { title: { en: 'Pastechis', pap: 'Pastechi' },
-      note:  { en: 'Fried golden, with lots of fillings to choose from.', pap: 'Fri te dorado, cu hopi relleno pa scoge.' },
+    { title: { en: 'Pastechis', pap: 'Pastechi', nl: 'Pastechi’s' },
+      note:  { en: 'Fried golden, with lots of fillings to choose from.', pap: 'Fri te dorado, cu hopi relleno pa scoge.', nl: 'Goudbruin gebakken, met veel vullingen om uit te kiezen.' },
       items: [
-        { name: { en: 'Beef',          pap: 'Carni' },          price: '[price]' },
-        { name: { en: 'Ham & cheese',  pap: 'Ham cu keshi' },   price: '[price]' },
-        { name: { en: 'Vegetarian',    pap: 'Vegetariano' },    price: '[price]' },
-        { name: { en: 'Vegan',         pap: 'Vegano' },         price: '[price]' },
-        { name: { en: '[More fillings]', pap: '[Mas relleno]' }, price: '[price]' }
+        { name: { en: 'Beef',          pap: 'Carni', nl: 'Rundvlees' },          price: '[price]' },
+        { name: { en: 'Ham & cheese',  pap: 'Ham cu keshi', nl: 'Ham & kaas' },   price: '[price]' },
+        { name: { en: 'Vegetarian',    pap: 'Vegetariano', nl: 'Vegetarisch' },    price: '[price]' },
+        { name: { en: 'Vegan',         pap: 'Vegano', nl: 'Veganistisch' },         price: '[price]' },
+        { name: { en: '[More fillings]', pap: '[Mas relleno]', nl: '[Meer vullingen]' }, price: '[price]' }
       ] },
-    { title: { en: 'Batidos', pap: 'Batido' },
-      note:  { en: 'Cold fruit shakes.', pap: 'Batido di fruta friw.' },
+    { title: { en: 'Batidos', pap: 'Batido', nl: 'Batido’s' },
+      note:  { en: 'Cold fruit shakes.', pap: 'Batido di fruta friw.', nl: 'Koude fruitshakes.' },
       items: [
-        { name: { en: '[Flavor]', pap: '[Smak]' }, price: '[price]' },
-        { name: { en: '[Flavor]', pap: '[Smak]' }, price: '[price]' }
+        { name: { en: '[Flavor]', pap: '[Smak]', nl: '[Smaak]' }, price: '[price]' },
+        { name: { en: '[Flavor]', pap: '[Smak]', nl: '[Smaak]' }, price: '[price]' }
       ] },
-    { title: { en: 'To go', pap: 'Pa hiba' },
-      note:  { en: 'Easy to take with you.', pap: 'Facil pa hiba cu bo.' },
+    { title: { en: 'To go', pap: 'Pa hiba', nl: 'Om mee te nemen' },
+      note:  { en: 'Easy to take with you.', pap: 'Facil pa hiba cu bo.', nl: 'Makkelijk om mee te nemen.' },
       items: [
-        { name: { en: 'Crab cakes', pap: 'Crab cake' }, price: '[price]' }
+        { name: { en: 'Crab cakes', pap: 'Crab cake', nl: 'Crab cakes' }, price: '[price]' }
       ] }
     // The Aruba.com listing also mentions: croquettes & bitterballen, tequeños, cheese balls, toasties,
     // milkshakes, ice cream sodas, iced coffee and frappés. Add them here only after the owner confirms.
@@ -542,7 +542,7 @@ html.lock .quick{display:none}
 
   // ===================== SWAP: page text =====================
   // en = English, pap = Papiamento (DRAFT — have it checked by a native speaker before showing it).
-  // nl / es: add the same keys to switch them on, then add 'nl' / 'es' to CONFIG.languages.
+  // nl = Dutch.
   const T = {
     en: {
       nav_home: 'Home', nav_menu: 'Menu', nav_reviews: 'Reviews', nav_visit: 'Visit',
@@ -602,7 +602,35 @@ html.lock .quick{display:none}
       l_addr: 'Adres', l_hours: 'Horario', l_pay: 'Pago', l_phone: 'Telefon', tbc: 'Horario pa confirma',
       ph: 'Potret ta bin pronto', sample: 'Potret di ehempel'
     },
-    nl: {}, es: {}
+    nl: {
+      nav_home: 'Home', nav_menu: 'Menu', nav_reviews: 'Reviews', nav_visit: 'Bezoek',
+      kicker: 'Centrum van Oranjestad, Aruba',
+      h1: 'Verse pastechi’s aan Main Street',
+      sub: 'Goudbruine, krokante pastechi’s met een koude batido erbij. Een favoriete stop voor locals en bezoekers, midden in de stad.',
+      btn_menu: 'Bekijk het menu', btn_dir: 'Routebeschrijving', btn_call: 'Bel ons', q_dir: 'Route',
+      gtk: 'Goed om te weten',
+      cash: 'Alleen contant', cash_sub: 'Pinnen kan niet, dus neem contant geld mee',
+      hours_sub: 'Openingstijden', closed: 'Zondag gesloten', closed_sub: 'Kom langs van maandag tot en met zaterdag',
+      bestbet: 'Best Bet', reviews: 'reviews',
+      why_k: 'Een lokale favoriet', why_h: 'Waarom mensen in de rij staan',
+      why_lead: "Fodor's noemt het een Best Bet en een populaire stop onder locals, en vaak staat er een rij aan de balie.",
+      w1: 'Krokant, goudbruin deeg', w1p: 'Het eerste waar reviewers over beginnen.',
+      w2: 'Voor ieder een vulling', w2p: 'Rundvlees, ham & kaas, en ook vegetarisch en veganistisch.',
+      w3: 'Batido’s en crab cakes om mee te nemen', w3p: 'Neem er een fruitshake bij, en sla de pittige knoflooksaus niet over.',
+      gal_k: 'Aan de balie', gal_h: 'Een kijkje binnen',
+      band_h: 'Je vindt ons aan Main Street', band_p: 'Midden in het centrum van Oranjestad.', band_btn: 'Plan je bezoek',
+      menu_h: 'Wat er op de toonbank ligt',
+      menu_note: 'Voorbeeldmenu, nog te bevestigen met The Pastechi House. Alles met [price] is een tijdelijke invulling.',
+      sauce_h: 'Vergeet de knoflooksaus niet', sauce_p: 'Hun pittige knoflooksaus is een favoriet in de reviews.',
+      rev_h: 'Geliefd bij locals en bezoekers', rev_lead: 'Beoordelingen van Google en Tripadvisor, stand van', rev_lead2: 'Tik op een kaart om de echte reviews te lezen.',
+      read_g: 'Lees op Google', read_t: 'Lees op Tripadvisor', read_f: "Bekijk op Fodor's",
+      fodors_p: "Opgenomen in de restaurantgids van Fodor's voor Aruba.",
+      themes_h: 'Waar reviewers het vaak over hebben', themes_note: 'Een samenvatting in onze eigen woorden, geen citaten.',
+      t1: 'Het krokante deeg', t2: 'Vriendelijke bediening', t3: 'Een kleine, schone zaak',
+      visit_h: 'Kom langs voor een pastechi', visit_lead: 'Aan Main Street in het centrum van Oranjestad. Zoek het grote bord met de lachende pastechi.',
+      l_addr: 'Adres', l_hours: 'Openingstijden', l_pay: 'Betalen', l_phone: 'Telefoon', tbc: 'Openingstijden nog te bevestigen',
+      ph: 'Foto volgt binnenkort', sample: 'Voorbeeldfoto'
+    }
   };
   // =====================================================================
 
